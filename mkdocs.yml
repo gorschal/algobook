@@ -36,28 +36,23 @@ theme:
 
 nav:
 - Искусственный интеллект и данные:
-  - Машинное обучение и рекомендательные системы:
+  - Машинное обучение:
     - md/1ddp.md
     - md/alphageometry.md
     - md/alphaproof.md
-    - md/als.md
-    - md/apriori_algorithm.md
     - md/autoencoders.md
     - md/automatic_differentiation.md
     - md/batch_updates.md
     - md/cnn.md
-    - md/collaborative_filtering.md
     - md/data_transformations.md
     - md/decision-trees.md
     - md/deep_q_networks.md
     - md/elasticnet.md
-    - md/fp_growth.md
     - md/gans.md
     - md/gbm.md
     - md/knn.md
     - md/lasso-regression.md
     - md/linear-regression.md
-    - md/linucb.md
     - md/logistic-regression.md
     - md/mamba.md
     - md/markov_chain.md
@@ -71,11 +66,24 @@ nav:
     - md/rnd.md
     - md/rnn.md
     - md/sac_rnd.md
-    - md/svd.md
     - md/svm.md
-    - md/thompson_sampling.md
     - md/transformers.md
     - md/vae.md
+  - Рекомендательные системы:
+    - md/als.md
+    - md/apriori_algorithm.md
+    - md/collaborative_filtering.md
+    - md/fp_growth.md
+    - md/linucb.md
+    - md/svd.md
+    - md/thompson_sampling.md
+  - Обучение с подкреплением:
+    - md/deep_q_networks.md
+    - md/linucb.md
+    - md/policy_gradient.md
+    - md/rnd.md
+    - md/sac_rnd.md
+    - md/thompson_sampling.md
   - Обработка естественного языка:
     - md/1ddp.md
     - md/alphageometry.md
@@ -94,6 +102,15 @@ nav:
     - md/state_machine.md
     - md/svm.md
     - md/transformers.md
+  - Компьютерное зрение и обработка сигналов:
+    - md/autoencoders.md
+    - md/cnn.md
+    - md/gans.md
+    - md/vae.md
+  - Временные ряды и прогнозирование:
+    - md/arima.md
+    - md/markov_chain.md
+    - md/rnn.md
   - Аналитика данных и базы данных:
     - md/als.md
     - md/apriori_algorithm.md
@@ -255,6 +272,27 @@ nav:
     - md/rnn.md
     - md/svm.md
     - md/uma.md
+- Основы и безопасность:
+  - Кибербезопасность и криптография:
+    - md/merkle_patricia_trie.md
+    - md/merkle_tree.md
+  - Блокчейн и децентрализованные системы:
+    - md/amm.md
+    - md/merkle_patricia_trie.md
+    - md/merkle_tree.md
+    - md/uma.md
+  - Фундаментальные структуры и базовые алгоритмы:
+    - md/1ddp.md
+    - md/bfs.md
+    - md/check_cycle.md
+    - md/dfs.md
+    - md/eulerian_path.md
+    - md/multidimensional_dp.md
+    - md/state_machine.md
+- Другое:
+  - index.md
+  - license.md
+  - tags.md
 markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
