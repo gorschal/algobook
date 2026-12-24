@@ -2,9 +2,37 @@ import os
 import yaml
 from glob import glob
 
+TAG_GROUPS = {
+    "Искусственный интеллект и данные": [
+        "Машинное обучение и рекомендательные системы",
+        "Обработка естественного языка",
+        "Компьютерное зрение и обработка сигналов",
+        "Аналитика данных и базы данных",
+        "Графовые модели и социальные сети",
+    ],
+    "Инженерия и физический мир": [
+        "Робототехника и автономные системы",
+        "IoT и сетевые технологии",
+        "ГИС и картография",
+        "Научные вычисления и физическое моделирование",
+        "Биотехнологии и медицинская информатика",
+    ],
+    "Бизнес, продукты и игры": [
+        "Игровая разработка",
+        "Оптимизация и планирование",
+        "Логистика и управление цепочками",
+        "Торговля и коммерция",
+        "Экономика и финансы",
+    ],
+    "Основы и безопасность": [
+        "Кибербезопасность и криптография",
+        "Фундаментальные структуры и базовые алгоритмы",
+    ],
+}
+
 
 def extract_tags_from_md(filepath):
-    """Извлекает теги из YAML front matter Markdown-файла."""
+    """Extract tags from Markdown YAML front matter."""
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
 
@@ -13,51 +41,49 @@ def extract_tags_from_md(filepath):
         metadata = yaml.safe_load(front_matter)
         tags = metadata.get("tags", [])
         if isinstance(tags, str):
-            tags = [
-                tag.strip() for tag in tags.split(",")
-            ]  # Разбиваем строку по запятым
+            tags = [tag.strip() for tag in tags.split(",")]
         return tags
     return []
 
 
 def generate_nav_by_tags(docs_dir="docs"):
-    """Генерирует структуру навигации для mkdocs.yml на основе тегов."""
+    """Build grouped navigation for mkdocs.yml from article tags."""
     md_files = glob(os.path.join(docs_dir, "**/*.md"), recursive=True)
     tags_map = {}
+    untagged_files = []
 
     for filepath in md_files:
         rel_path = os.path.relpath(filepath, docs_dir)
         tags = extract_tags_from_md(filepath)
         if not tags:
+            untagged_files.append(rel_path)
             continue
         for tag in tags:
-            if tag not in tags_map:
-                tags_map[tag] = []
-            tags_map[tag].append(rel_path)
+            tags_map.setdefault(tag, []).append(rel_path)
 
-    # Сортируем теги по алфавиту
-    sorted_tags = sorted(tags_map.keys())
+    nav = []
+    placed_tags = set()
 
-    # Формируем nav: каждый тег -> список файлов (в алфавитном порядке)
-    nav = [{tag: tags_map[tag]} for tag in sorted_tags]
+    for group, group_tags in TAG_GROUPS.items():
+        group_items = []
+        for tag in group_tags:
+            if tag in tags_map:
+                group_items.append({tag: sorted(tags_map[tag])})
+                placed_tags.add(tag)
+        if group_items:
+            nav.append({group: group_items})
 
-    # Добавляем "Другое" для файлов без тегов
-    untagged_files = [
-        os.path.relpath(f, docs_dir)
-        for f in md_files
-        if not extract_tags_from_md(f)
-        and os.path.relpath(f, docs_dir)
-        not in [f for files in tags_map.values() for f in files]
-    ]
+    for tag in sorted(set(tags_map) - placed_tags):
+        nav.append({tag: sorted(tags_map[tag])})
+
     if untagged_files:
-        nav.append({"Другое": untagged_files})
+        nav.append({"Другое": sorted(untagged_files)})
 
     return nav
 
 
 if __name__ == "__main__":
     nav = generate_nav_by_tags()
-    print("Навигация на основе тегов (отсортирована по алфавиту):")
     print(
         yaml.dump(
             {"nav": nav}, allow_unicode=True, sort_keys=False, default_flow_style=False
