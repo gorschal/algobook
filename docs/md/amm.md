@@ -1,32 +1,44 @@
 ---
 title: Автоматический маркет-мейкинг (AMM)
-description: Алгоритмический протокол обеспечения ликвидности на децентрализованных биржах с использованием математических формул вместо ордербуков.
-date: 2026-07-19
+description: Алгоритм автоматического маркет-мейкинга на пулах ликвидности с константным произведением резервов, который рассчитывает цену и выплату при обмене токенов без ордербука.
+date: 2026-12-25
 tags:
   - "Экономика и финансы"
-  - "Торговля и коммерция"
   - "Блокчейн и децентрализованные системы"
 ---
 
 # Автоматический маркет-мейкинг (AMM)
 
-Автоматический маркет-мейкинг (Automatic Market Maker, AMM) — это алгоритмический протокол, который автоматически обеспечивает ликвидность на децентрализованных биржах (DEX) без традиционных маркет-мейкеров. Вместо ордербуков AMM используют математические формулы для определения цены и выполнения сделок.
+Автоматический маркет-мейкинг (Automated Market Maker, AMM) исполняет обмен двух токенов по формуле от соотношения резервов пула ликвидности. В отличие от биржи с ордербуком, где покупатель и продавец сопоставляют заявки, AMM не ищет контрагента: сделку всегда принимает пул, а цену задаёт инвариант. Наиболее распространённый вариант — пул с константным произведением резервов, использованный в Uniswap v2.
 
-В традиционных биржах ликвидность предоставляют маркет-мейкеры — участники, выставляющие ордера на покупку и продажу. AMM заменяют их пулами ликвидности, в которых токены хранятся в пропорциональном соотношении. Любой пользователь может стать поставщиком ликвидности, внося токены в пул, и получать комиссию за сделки.
+## Подробное описание
 
-**Входные данные:** два токена, формирующих торговую пару, и их количество в пуле.
+**Постановка задачи:**
 
-**Выходные данные:** количество токена, которое получит трейдер при обмене, с учётом текущего соотношения резервов и комиссии.
+- **Вход:** резервы пула $x$ и $y$ двух токенов, комиссия $f \in [0, 1)$, направление обмена и сумма $\Delta x$ входного токена.
+- **Выход:** сумма $\Delta y$ выходного токена, удержанная комиссия и новые резервы пула.
+- **Цель:** выполнить обмен сразу, без встречной заявки, сохранив платёжеспособность пула и не допустив уменьшения инварианта $k$.
+- **Предположения:** оба токена взаимозаменяемы и уже находятся в пуле; внешняя цена не подаётся в формулу; комиссия остаётся в пуле; в математической модели не учитываются целочисленное округление и газовые затраты блокчейна.
 
-**Ключевая идея:** цена актива определяется соотношением резервов в пуле, а не спросом и предложением на ордербуке. При каждой сделке баланс пула смещается, что автоматически корректирует цену.
+**Ключевая идея.** Пул хранит резервы $x$ и $y$ и поддерживает их произведение $x \cdot y = k$ неизменным, пока не начисляется комиссия. Трейдер добавляет $\Delta x$ первого токена, а пул выдаёт ровно столько второго, чтобы произведение резервов не уменьшилось. Цена определяется отношением резервов, поэтому каждая сделка сдвигает баланс и автоматически меняет курс.
 
-Протокол AMM был впервые реализован проектом Bancor в 2017 году, но массовую популярность получил благодаря Uniswap (2020), внедрившему модель константного продукта.
+### Корректность
+
+Без комиссии новые резервы $(x + \Delta x)$ и $(y - \Delta y)$ удовлетворяют равенству $(x + \Delta x)(y - \Delta y) = x y = k$, поэтому выплата $\Delta y$ не выводит пул из равновесия. Сумма $\Delta y$ всегда меньше $y$: при конечном входе знаменатель $x + \Delta x$ больше $x$, значит новый резерв второго токена положителен. При комиссии $f > 0$ в резерв зачисляется вся сумма $\Delta x$, а в кривой участвует только $\Delta x(1 - f)$, поэтому инвариант после сделки строго растёт:
+
+$$
+k' = (x + \Delta x)(y - \Delta y) = k \cdot \frac{x + \Delta x}{x + \Delta x(1 - f)} > k.
+$$
+
+Прирост $k' - k$ равен комиссии, оставшейся в пуле, и распределяется между поставщиками ликвидности пропорционально их долям. Арбитраж между ценой пула и внешним рынком возвращает спотовую цену $y/x$ к рыночной, поэтому пул работает как автоматический маркет-мейкер без ручного управления заявками.
+
+**Исторический контекст.** Идею пула с алгоритмическим ценообразованием для обмена токенов представил проект Bancor в 2017 году. Uniswap v1 (2018) и Uniswap v2 (2020) сделали модель константного произведения массовой: любой адрес мог создать пул для пары ERC-20 и получать комиссию 0,3% с каждой сделки. Формальный анализ устойчивости такой модели к отклонениям от внешней цены дали Angeris и соавторы в 2019 году.
 
 ## Основные принципы
 
 ### Математическая формулировка
 
-Наиболее распространённая модель — константный продукт (Constant Product Formula), используемая в Uniswap:
+Для пула с константным произведением резервы $x$ и $y$ связаны инвариантом:
 
 $$
 x \cdot y = k
@@ -34,239 +46,289 @@ $$
 
 Где:
 
-- $x$ — количество первого токена (токен A) в пуле
-- $y$ — количество второго токена (токен B) в пуле
-- $k$ — константа, определяемая при создании пула и меняющаяся только при добавлении/удалении ликвидности
+- $x$ — запас токена A в пуле;
+- $y$ — запас токена B в пуле;
+- $k$ — константа кривой, которая не меняется при сделке без комиссии и растёт при начислении комиссии или добавлении ликвидности.
 
-Цена определяется соотношением резервов:
-
-$$
-P_A = \frac{y}{x}, \quad P_B = \frac{x}{y}
-$$
-
-При обмене токена A на токен B трейдер вносит количество $\Delta x$ в пул, а получает $\Delta y$, при этом выполняется условие:
+Спотовая цена токена A, выраженная в токене B, равна отношению резервов:
 
 $$
-(x + \Delta x) \cdot (y - \Delta y) = k
+P_A = \frac{y}{x}, \qquad P_B = \frac{x}{y}
 $$
 
-Откуда:
+Это же отношение равно модулю наклона кривой $y = k / x$ в текущей точке.
+
+При обмене токена A на B трейдер вносит $\Delta x$. Комиссия $f \cdot \Delta x$ остаётся в пуле, поэтому вдоль кривой учитывается эффективный вход $\Delta x_{\text{eff}} = \Delta x(1 - f)$:
 
 $$
-\Delta y = y - \frac{k}{x + \Delta x}
+\Delta y = y - \frac{x y}{x + \Delta x(1 - f)} = \frac{y \Delta x(1 - f)}{x + \Delta x(1 - f)}
 $$
 
-**Проскальзывание (slippage)** — разница между спотовой ценой и фактической ценой сделки. Чем больше размер сделки относительно ликвидности пула, тем выше проскальзывание.
+Где:
 
-**Комиссия** — в Uniswap комиссия составляет 0,3% от суммы сделки и автоматически добавляется в пул, увеличивая $k$ и принося доход поставщикам ликвидности.
+- $\Delta x$ — сумма токена A, переданная трейдером;
+- $\Delta y$ — сумма токена B, полученная трейдером;
+- $f$ — доля комиссии, удерживаемая пулом (например, $0{,}003$ для 0,3%);
+- $\Delta x_{\text{eff}}$ — часть входа, участвующая в расчёте по кривой.
 
-### Диаграмма работы AMM
+Цена исполнения сделки равна $P_{\text{exec}} = \Delta y / \Delta x$. Отклонение от спотовой цены до сделки:
+
+$$
+S = \frac{P_A - P_{\text{exec}}}{P_A} = 1 - \frac{x(1 - f)}{x + \Delta x(1 - f)}
+$$
+
+Где $S$ — проскальзывание относительно спота с учётом комиссии. При росте $\Delta x$ относительно $x$ величина $S$ увеличивается: чем крупнее сделка относительно резерва, тем хуже цена исполнения.
+
+Поставщик ликвидности при первом пополнении пула получает $\sqrt{x y}$ LP-токенов, а при последующих пополнениях — долю от текущего выпуска:
+
+$$
+s = S_{\text{total}} \cdot \min\left(\frac{\Delta x}{x},\; \frac{\Delta y}{y}\right)
+$$
+
+Где:
+
+- $s$ — количество выпущенных LP-токенов;
+- $S_{\text{total}}$ — общий выпуск LP-токенов до пополнения;
+- $\Delta x$, $\Delta y$ — внесённые суммы токенов.
+
+При погашении доли $s$ поставщик забирает $s / S_{\text{total}}$ от обоих резервов. Если внести токены непропорционально, LP-токены начисляются по меньшему отношению, а излишек остаётся в пуле и увеличивает $k$.
+
+### Диаграмма работы
 
 ```mermaid
 flowchart TD
-    A[Трейдер отправляет токен A] --> B[AMM вычисляет количество токена B]
-    B --> C{Достаточно ликвидности?}
-    C -->|Да| D[Вычитает комиссию 0.3%]
-    D --> E[Обновляет резервы пула]
-    E --> F[Выдаёт токен B трейдеру]
-    C -->|Нет| G[Отклонение сделки]
+    A["Трейдер передаёт Δx токена A"] --> B{"Токен и сумма корректны?"}
+    B -->|Нет| X["Транзакция отклонена"]
+    B -->|Да| C["Комиссия f·Δx остаётся в пуле"]
+    C --> D["Эффективный вход: Δx(1 − f)"]
+    D --> E["Новый резерв B: y′ = xy / (x + Δx(1 − f))"]
+    E --> F["Выплата трейдеру: Δy = y − y′"]
+    F --> G["Резервы: x + Δx и y − Δy, k растёт на комиссию"]
 ```
+
+### Пример выполнения
+
+Пул содержит 100 ETH и 100 000 USDT, комиссия $f = 0{,}003$. Трейдер меняет 1 ETH на USDT.
+
+1. Начальное состояние: $x = 100$ ETH, $y = 100\,000$ USDT, $k = 10\,000\,000$, спотовая цена $P_A = 100\,000 / 100 = 1000$ USDT за ETH.
+2. Комиссия: $0{,}003 \cdot 1 = 0{,}003$ ETH остаётся в пуле. Эффективный вход $\Delta x_{\text{eff}} = 1 - 0{,}003 = 0{,}997$ ETH.
+3. Новый резерв USDT по кривой: $y' = 10\,000\,000 / (100 + 0{,}997) = 10\,000\,000 / 100{,}997 \approx 99\,012{,}841966$ USDT.
+4. Выплата трейдеру: $\Delta y = 100\,000 - 99\,012{,}841966 = 987{,}158034$ USDT.
+5. Резервы после сделки: 101 ETH (вся сумма с комиссией) и 99 012,841966 USDT. Цена исполнения $987{,}158034 / 1 = 987{,}158034$ USDT за ETH, что на 1,2842% ниже спота. Без комиссии выплата составила бы 990,099010 USDT (проскальзывание по кривой 0,9901%), то есть комиссия уменьшила результат на 2,940976 USDT.
+6. Инвариант после сделки: $k' = 101 \cdot 99\,012{,}841966 \approx 10\,000\,297{,}038526$, прирост 297,038526 — это комиссия, оставшаяся в пуле. Новая спотовая цена $99\,012{,}841966 / 101 \approx 980{,}325168$ USDT за ETH.
+
+### Сложность
+
+Расчёт обмена по формуле занимает $O(1)$ арифметических операций и $O(1)$ памяти: достаточно двух резервов и комиссии. Добавление и снятие ликвидности также выполняются за $O(1)$. В блокчейне стоимость транзакции определяют не вычисления, а газ за запись состояния и перевод токенов.
+
+### Варианты модели
+
+Константное произведение подходит для волатильных пар, но даёт заметное проскальзывание даже на крупных пулах. Curve Finance применяет StableSwap — комбинацию инвариантов постоянной суммы и постоянного произведения, которая снижает проскальзывание для пар стейблкоинов. Uniswap v3 и v4 используют концентрированную ликвидность: поставщик задаёт диапазон цен, и резервы работают только внутри него, повышая эффективность капитала.
 
 ## Реализация на Python
 
+Пример на Python 3.10+ использует только стандартную библиотеку `decimal`, чтобы избежать ошибок округления чисел с плавающей точкой. Реализованы обмен с комиссией, расчёт спотовой цены и операции поставщика ликвидности с LP-токенами.
+
 ```python
-import math
-from decimal import Decimal
+from decimal import Decimal, getcontext
+
+getcontext().prec = 50
+
 
 class ConstantProductAMM:
-    def __init__(self, token_a: str, token_b: str, initial_a: float, initial_b: float):
+    def __init__(
+        self,
+        token_a: str,
+        token_b: str,
+        reserve_a: str | int | Decimal,
+        reserve_b: str | int | Decimal,
+        fee: str | int | Decimal = "0.003",
+    ) -> None:
         self.token_a = token_a
         self.token_b = token_b
-        self.reserve_a = Decimal(str(initial_a))
-        self.reserve_b = Decimal(str(initial_b))
-        self.k = self.reserve_a * self.reserve_b
+        self.reserve_a = self._to_decimal(reserve_a)
+        self.reserve_b = self._to_decimal(reserve_b)
+        self.fee = self._to_decimal(fee)
+        if self.reserve_a <= 0 or self.reserve_b <= 0:
+            raise ValueError("Reserves must be positive")
+        if not (Decimal("0") <= self.fee < Decimal("1")):
+            raise ValueError("Fee must be in [0, 1)")
+        self.total_supply = (self.reserve_a * self.reserve_b).sqrt()
+        self.lp_balances: dict[str, Decimal] = {"initial": self.total_supply}
 
-    def get_price(self, from_token: str, to_token: str) -> Decimal:
-        """Получить текущую цену пары"""
+    @staticmethod
+    def _to_decimal(value: str | int | Decimal) -> Decimal:
+        return value if isinstance(value, Decimal) else Decimal(str(value))
+
+    @property
+    def k(self) -> Decimal:
+        return self.reserve_a * self.reserve_b
+
+    def price(self, from_token: str, to_token: str) -> Decimal:
+        """Возвращает спотовую цену from_token, выраженную в to_token."""
         if from_token == self.token_a and to_token == self.token_b:
             return self.reserve_b / self.reserve_a
-        elif from_token == self.token_b and to_token == self.token_a:
+        if from_token == self.token_b and to_token == self.token_a:
             return self.reserve_a / self.reserve_b
-        else:
-            raise ValueError("Неверная пара токенов")
+        raise ValueError("Unknown token pair")
 
-    def calculate_output_amount(self, input_token: str, input_amount: float) -> Decimal:
-        """Рассчитать количество выходного токена при обмене"""
-        input_amount_dec = Decimal(str(input_amount))
+    def swap(
+        self, input_token: str, input_amount: str | int | Decimal
+    ) -> tuple[Decimal, Decimal]:
+        """Возвращает выплату в выходном токене и комиссию во входном токене."""
+        amount = self._to_decimal(input_amount)
+        if amount <= 0:
+            raise ValueError("Swap amount must be positive")
 
+        fee_amount = amount * self.fee
+        effective_amount = amount - fee_amount
+        k_before = self.k
+
+        # Комиссия остаётся в пуле: резерв пополняется на всю сумму,
+        # а вдоль кривой учитывается только сумма за вычетом комиссии.
         if input_token == self.token_a:
-            new_reserve_a = self.reserve_a + input_amount_dec
-            new_reserve_b = self.k / new_reserve_a
+            new_reserve_b = k_before / (self.reserve_a + effective_amount)
             output_amount = self.reserve_b - new_reserve_b
+            self.reserve_a += amount
+            self.reserve_b = new_reserve_b
         elif input_token == self.token_b:
-            new_reserve_b = self.reserve_b + input_amount_dec
-            new_reserve_a = self.k / new_reserve_b
+            new_reserve_a = k_before / (self.reserve_b + effective_amount)
             output_amount = self.reserve_a - new_reserve_a
+            self.reserve_a = new_reserve_a
+            self.reserve_b += amount
         else:
-            raise ValueError("Неверный входной токен")
+            raise ValueError("Unknown input token")
 
         if output_amount <= 0:
-            raise ValueError("Недостаточная ликвидность")
+            raise ValueError("Insufficient liquidity")
+        return output_amount, fee_amount
 
-        return output_amount
+    def add_liquidity(
+        self,
+        provider: str,
+        amount_a: str | int | Decimal,
+        amount_b: str | int | Decimal,
+    ) -> Decimal:
+        """Выпускает LP-токены по меньшему из соотношений; излишек остаётся в пуле."""
+        a = self._to_decimal(amount_a)
+        b = self._to_decimal(amount_b)
+        if a <= 0 or b <= 0:
+            raise ValueError("Liquidity amounts must be positive")
 
-    def swap(self, input_token: str, input_amount: float) -> Decimal:
-        """Выполнить обмен токенов"""
-        output_amount = self.calculate_output_amount(input_token, input_amount)
-        input_amount_dec = Decimal(str(input_amount))
-
-        if input_token == self.token_a:
-            self.reserve_a += input_amount_dec
-            self.reserve_b -= output_amount
+        if self.total_supply == 0:
+            shares = (a * b).sqrt()
         else:
-            self.reserve_b += input_amount_dec
-            self.reserve_a -= output_amount
+            shares = min(
+                a / self.reserve_a * self.total_supply,
+                b / self.reserve_b * self.total_supply,
+            )
+        if shares <= 0:
+            raise ValueError("Liquidity shares must be positive")
 
-        self.k = self.reserve_a * self.reserve_b
-        return output_amount
+        self.reserve_a += a
+        self.reserve_b += b
+        self.total_supply += shares
+        self.lp_balances[provider] = self.lp_balances.get(provider, Decimal("0")) + shares
+        return shares
 
-    def get_reserves(self) -> tuple:
-        """Получить текущие резервы"""
-        return float(self.reserve_a), float(self.reserve_b)
+    def remove_liquidity(
+        self, provider: str, shares: str | int | Decimal
+    ) -> tuple[Decimal, Decimal]:
+        """Погашает LP-токены и возвращает долю резервов в обоих токенах."""
+        share_amount = self._to_decimal(shares)
+        balance = self.lp_balances.get(provider, Decimal("0"))
+        if share_amount <= 0 or share_amount > balance:
+            raise ValueError("Insufficient LP tokens")
 
-
-if __name__ == "__main__":
-    amm = ConstantProductAMM("ETH", "USDT", 1000, 2000000)
-
-    print("=== Инициализация пула ===")
-    print(f"Резервы: {amm.get_reserves()}")
-    print(f"Цена ETH в USDT: {amm.get_price('ETH', 'USDT'):.2f}")
-    print(f"Цена USDT в ETH: {amm.get_price('USDT', 'ETH'):.6f}")
-    print()
-
-    print("=== Покупка 1 ETH за USDT ===")
-    eth_received = amm.swap("USDT", 2000)
-    print(f"Получено ETH: {eth_received:.6f}")
-    print(f"Новые резервы: {amm.get_reserves()}")
-    print(f"Новая цена ETH: {amm.get_price('ETH', 'USDT'):.2f}")
-    print()
-
-    print("=== Продажа 0.5 ETH за USDT ===")
-    usdt_received = amm.swap("ETH", 0.5)
-    print(f"Получено USDT: {usdt_received:.2f}")
-    print(f"Новые резервы: {amm.get_reserves()}")
-    print(f"Новая цена ETH: {amm.get_price('ETH', 'USDT'):.2f}")
-```
-
-### Расширенная реализация с комиссиями и управлением ликвидностью
-
-```python
-class AdvancedAMM(ConstantProductAMM):
-    def __init__(self, token_a: str, token_b: str, initial_a: float, initial_b: float, fee: float = 0.003):
-        super().__init__(token_a, token_b, initial_a, initial_b)
-        self.fee = Decimal(str(fee))
-        self.lp_total_supply = Decimal('0')
-        self.lp_balances = {}
-
-    def add_liquidity(self, amount_a: float, amount_b: float, provider: str) -> Decimal:
-        """Добавить ликвидность с выпуском LP-токенов"""
-        amount_a_dec = Decimal(str(amount_a))
-        amount_b_dec = Decimal(str(amount_b))
-
-        if self.lp_total_supply == 0:
-            liquidity = math.sqrt(amount_a_dec * amount_b_dec)
-        else:
-            liquidity_a = (amount_a_dec / self.reserve_a) * self.lp_total_supply
-            liquidity_b = (amount_b_dec / self.reserve_b) * self.lp_total_supply
-            liquidity = min(liquidity_a, liquidity_b)
-
-        if liquidity <= 0:
-            raise ValueError("Неверное количество ликвидности")
-
-        self.reserve_a += amount_a_dec
-        self.reserve_b += amount_b_dec
-        self.k = self.reserve_a * self.reserve_b
-
-        self.lp_total_supply += liquidity
-        self.lp_balances[provider] = self.lp_balances.get(provider, Decimal('0')) + liquidity
-
-        return liquidity
-
-    def remove_liquidity(self, liquidity: float, provider: str) -> tuple:
-        """Удалить ликвидность и получить обратно токены"""
-        liquidity_dec = Decimal(str(liquidity))
-
-        if provider not in self.lp_balances or self.lp_balances[provider] < liquidity_dec:
-            raise ValueError("Недостаточно LP-токенов")
-
-        share = liquidity_dec / self.lp_total_supply
-        amount_a = share * self.reserve_a
-        amount_b = share * self.reserve_b
-
+        fraction = share_amount / self.total_supply
+        amount_a = fraction * self.reserve_a
+        amount_b = fraction * self.reserve_b
         self.reserve_a -= amount_a
         self.reserve_b -= amount_b
-        self.k = self.reserve_a * self.reserve_b
-        self.lp_balances[provider] -= liquidity_dec
-        self.lp_total_supply -= liquidity_dec
-
-        return float(amount_a), float(amount_b)
-
-    def swap(self, input_token: str, input_amount: float) -> Decimal:
-        """Обмен с учётом комиссии"""
-        input_amount_dec = Decimal(str(input_amount))
-        input_amount_after_fee = input_amount_dec * (Decimal('1') - self.fee)
-
-        if input_token == self.token_a:
-            new_reserve_a = self.reserve_a + input_amount_after_fee
-            new_reserve_b = self.k / new_reserve_a
-            output_amount = self.reserve_b - new_reserve_b
-            self.reserve_a += input_amount_dec
-            self.reserve_b -= output_amount
-        else:
-            new_reserve_b = self.reserve_b + input_amount_after_fee
-            new_reserve_a = self.k / new_reserve_b
-            output_amount = self.reserve_a - new_reserve_a
-            self.reserve_b += input_amount_dec
-            self.reserve_a -= output_amount
-
-        self.k = self.reserve_a * self.reserve_b
-        return output_amount
+        self.total_supply -= share_amount
+        self.lp_balances[provider] = balance - share_amount
+        return amount_a, amount_b
 
 
 if __name__ == "__main__":
-    amm = AdvancedAMM("ETH", "USDT", 100, 200000, 0.003)
+    amm = ConstantProductAMM("ETH", "USDT", "100", "100000", "0.003")
+    spot_before = amm.price("ETH", "USDT")
+    k_before = amm.k
+    print(f"Пул: {amm.reserve_a} ETH / {amm.reserve_b} USDT")
+    print(f"Спотовая цена: {spot_before:.2f} USDT за ETH")
+    print(f"k до сделки: {k_before:.6f}")
 
-    print("=== Расширенный AMM с комиссиями ===")
-    lp_tokens = amm.add_liquidity(10, 20000, "provider1")
-    print(f"Выпущено LP-токенов: {lp_tokens:.2f}")
+    eth_in = Decimal("1")
+    usdt_out, fee_eth = amm.swap("ETH", eth_in)
+    execution_price = usdt_out / eth_in
+    slippage = (spot_before - execution_price) / spot_before * Decimal("100")
 
-    eth_received = amm.swap("USDT", 1000)
-    print(f"Получено ETH за 1000 USDT: {eth_received:.6f}")
-    print(f"Новые резервы: {amm.get_reserves()}")
+    print(f"Обмен {eth_in} ETH -> {usdt_out:.6f} USDT")
+    print(f"Комиссия: {fee_eth} ETH")
+    print(f"Цена исполнения: {execution_price:.6f} USDT за ETH ({slippage:.4f}% ниже спота)")
+    print(f"Пул после сделки: {amm.reserve_a} ETH / {amm.reserve_b:.6f} USDT")
+    print(f"k после сделки: {amm.k:.6f}")
+    print(f"Новая спотовая цена: {amm.price('ETH', 'USDT'):.6f} USDT за ETH")
 
-    amount_a, amount_b = amm.remove_liquidity(float(lp_tokens), "provider1")
-    print(f"Извлечено: {amount_a:.2f} ETH, {amount_b:.2f} USDT")
+    deposit_eth = Decimal("10")
+    deposit_usdt = amm.reserve_b * deposit_eth / amm.reserve_a
+    shares = amm.add_liquidity("provider1", deposit_eth, deposit_usdt)
+    print(
+        f"\nПоставщик внёс {deposit_eth} ETH и {deposit_usdt:.6f} USDT, "
+        f"получил {shares:.6f} LP-токенов"
+    )
+
+    out_eth, out_usdt = amm.remove_liquidity("provider1", shares)
+    print(f"После погашения LP-токенов получено {out_eth:.6f} ETH и {out_usdt:.6f} USDT")
+    print(f"Итоговые резервы: {amm.reserve_a:.6f} ETH / {amm.reserve_b:.6f} USDT")
+```
+
+Вывод программы:
+
+```text
+Пул: 100 ETH / 100000 USDT
+Спотовая цена: 1000.00 USDT за ETH
+k до сделки: 10000000.000000
+Обмен 1 ETH -> 987.158034 USDT
+Комиссия: 0.003 ETH
+Цена исполнения: 987.158034 USDT за ETH (1.2842% ниже спота)
+Пул после сделки: 101 ETH / 99012.841966 USDT
+k после сделки: 10000297.038526
+Новая спотовая цена: 980.325168 USDT за ETH
+
+Поставщик внёс 10 ETH и 9803.251680 USDT, получил 313.096798 LP-токенов
+После погашения LP-токенов получено 10.000000 ETH и 9803.251680 USDT
+Итоговые резервы: 101.000000 ETH / 99012.841966 USDT
 ```
 
 ## Достоинства и недостатки
 
 **Достоинства:**
 
-1. Доступность — любой пользователь может предоставить ликвидность без разрешений и KYC-процедур
-2. Автоматизация — цены определяются математической формулой без необходимости в ордербуках и маркет-мейкерах
-3. Постоянная ликвидность — торговля возможна в любое время для любого объёма, ограниченного только размером пула
-4. Прозрачность — все операции записываются в блокчейн, формула ценообразования открытая
-5. Пассивный доход — поставщики ликвидности получают комиссию с каждой сделки
+1. Сделка не требует контрагента и ордербука: пул исполняет обмен сразу, поэтому для запуска торговой пары не нужны маркет-мейкеры, сопоставление заявок и поддерживающая инфраструктура, как на централизованной бирже.
+2. Ликвидность предоставляется без разрешений: любой адрес может создать пул или внести токены и получать долю комиссий, тогда как листинг и маркет-мейкинг на централизованной бирже требуют допуска и договора.
+3. Расчёт цены и выплаты занимает $O(1)$ операций и не зависит от числа трейдеров: в отличие от ордербука не нужно хранить и обновлять множество заявок.
+4. Цена следует за внешним рынком через арбитраж: отклонение отношения резервов от рыночного курса создаёт прибыль для арбитражёров, которые сделками выравнивают цену пула без ручного вмешательства.
+5. Комиссия остаётся в резервах и увеличивает $k$, поэтому поставщики ликвидности получают доход пропорционально доле пула, а не фиксированную плату за ордер.
 
 **Недостатки:**
 
-1. Имперманентная потеря — при изменении цены токенов поставщик ликвидности может получить меньше, чем просто храня токены
-2. Проскальзывание — крупные сделки проходят по значительно худшей цене из-за смещения баланса пула
-3. Ограниченная эффективность ценообразования — цена отслеживает рыночную с задержкой, открывая возможности для арбитража
-4. Вектор атак — уязвимость к манипуляциям через флеш-кредиты и целенаправленное смещение цены
+1. Имперманентная потеря (impermanent loss): при отклонении внешней цены от начального соотношения доля поставщика стоит меньше, чем простое хранение тех же токенов, потому что пул продаёт дорожающий актив и покупает дешевеющий.
+2. Проскальзывание растёт с размером сделки: выплата определяется кривой $xy = k$, поэтому крупный ордер получает цену заметно хуже спота, тогда как в глубоком ордербуке исполнение можно разбить по уровням.
+3. Цена пула отстаёт от внешнего рынка до прихода арбитражёров: это создаёт убыток от неблагоприятного выбора (loss-versus-rebalancing) для поставщиков и прибыль для арбитражных ботов.
+4. Спотовая цена $y/x$ легко сдвигается крупной сделкой или флеш-кредитом, поэтому использовать её как оракул без усреднения по времени (TWAP) опасно: внешний протокол может получить манипулируемый курс.
+5. Капитал распределён по всей кривой от нуля до бесконечности: для того же уровня проскальзывания пулу с константным произведением нужно больше ликвидности, чем концентрированной позиции Uniswap v3 в узком диапазоне цен.
 
 ## Области применения
 
-1. Экономика и финансы — децентрализованные биржи и автоматический обмен токенов (Uniswap, SushiSwap, PancakeSwap), стейблкоин-пулы с минимальным проскальзыванием (Curve Finance), агрегаторы ликвидности (1inch, ParaSwap)
-2. Экономика и финансы — протоколы кредитования и заимствования, использующие AMM для ликвидации позиций (Aave, Compound), а также автоматизированное управление портфелем и ребалансировка
-3. Торговля и коммерция — запуск новых токенов и проектов через ликвидные пулы (Initial DEX Offerings, IDO), мем-токены и быстрая листинговая площадка без централизованных посредников
+1. Обмен токенов на децентрализованных биржах: Uniswap v2/v3, SushiSwap и PancakeSwap создают пулы для пар ERC-20 и позволяют любому проекту запустить рынок без централизованного листинга.
+2. Стейблкоин-обмены: Curve Finance использует инвариант StableSwap для пар USDC/USDT/DAI, где требуется минимальное проскальзывание при обмене активов близкой стоимости.
+3. Кредитные протоколы и ликвидации: Aave и Compound рассчитывают стоимость залога и условия ликвидации позиций с помощью кривых и оракулов цены, а обмен ликвидированного обеспечения выполняют через пулы ликвидности.
+4. Запуск ликвидности и первичные размещения токенов (IDO): проект формирует начальный пул «токен / USDC», задавая стартовую цену и обеспечивая возможность продажи токена сразу после выпуска.
+5. Агрегаторы обменов: 1inch и ParaSwap сравнивают котировки нескольких пулов и разбивают крупную сделку между маршрутами, чтобы снизить проскальзывание и комиссию.
+6. Рынки предсказаний и синтетических активов: пулы задают цены исходов событий или производных инструментов через соотношение резервов, хотя для устойчивости требуют контроля манипуляций и достаточной ликвидности.
+
+## Источники
+
+- [Uniswap v2: Pools](https://developers.uniswap.org/docs/protocols/v2/concepts/pools) — официальная документация Uniswap с описанием пулов, LP-токенов и комиссии 0,3%.
+- [An analysis of Uniswap markets](https://arxiv.org/abs/1911.03380) — G. Angeris, H.-T. Kao, R. Chiang, C. Noyes, T. Chitra, arXiv:1911.03380, 2019 (ред. 2021): формальный анализ рынков с константным произведением и их обобщений.

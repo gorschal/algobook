@@ -37,11 +37,11 @@ theme:
 nav:
 - Искусственный интеллект и данные:
   - Машинное обучение:
-    - md/1ddp.md
     - md/alphageometry.md
     - md/alphaproof.md
+    - md/als.md
     - md/autoencoders.md
-    - md/automatic_differentiation.md
+    - md/automatic-differentiation.md
     - md/batch_updates.md
     - md/cnn.md
     - md/data_transformations.md
@@ -73,7 +73,7 @@ nav:
     - md/word2vec-doc2vec.md
   - Рекомендательные системы:
     - md/als.md
-    - md/apriori_algorithm.md
+    - md/apriori-algorithm.md
     - md/collaborative_filtering.md
     - md/fp_growth.md
     - md/linucb.md
@@ -82,6 +82,7 @@ nav:
     - md/thompson_sampling.md
     - md/word2vec-doc2vec.md
   - Обучение с подкреплением:
+    - md/alphaproof.md
     - md/deep_q_networks.md
     - md/linucb.md
     - md/policy_gradient.md
@@ -89,9 +90,6 @@ nav:
     - md/sac_rnd.md
     - md/thompson_sampling.md
   - Обработка естественного языка:
-    - md/1ddp.md
-    - md/alphageometry.md
-    - md/autoencoders.md
     - md/decision-trees.md
     - md/knn.md
     - md/logistic-regression.md
@@ -119,8 +117,7 @@ nav:
     - md/markov_chain.md
     - md/rnn.md
   - Аналитика данных и базы данных:
-    - md/als.md
-    - md/apriori_algorithm.md
+    - md/apriori-algorithm.md
     - md/batch_updates.md
     - md/black_litterman.md
     - md/check_cycle.md
@@ -145,7 +142,7 @@ nav:
     - md/pagerank.md
 - Инженерия и физический мир:
   - Робототехника и автономные системы:
-    - md/astar.md
+    - md/a-star.md
     - md/bidirectional_a_star.md
     - md/hungarian_algorithm.md
     - md/jump_point_search.md
@@ -161,16 +158,13 @@ nav:
   - ГИС и картография:
     - md/jump_point_search.md
   - Научные вычисления и физическое моделирование:
-    - md/automatic_differentiation.md
+    - md/automatic-differentiation.md
     - md/diophantine_equation.md
     - md/mamba.md
     - md/markowitz.md
     - md/monte_carlo_simulation.md
     - md/vae.md
   - Биотехнологии и медицинская информатика:
-    - md/1ddp.md
-    - md/alphageometry.md
-    - md/autoencoders.md
     - md/cnn.md
     - md/decision-trees.md
     - md/elasticnet.md
@@ -188,7 +182,7 @@ nav:
     - md/tsp.md
 - Бизнес, продукты и игры:
   - Игровая разработка:
-    - md/astar.md
+    - md/a-star.md
     - md/bfs.md
     - md/bidirectional_a_star.md
     - md/deep_q_networks.md
@@ -201,9 +195,9 @@ nav:
     - md/state_machine.md
     - md/vae.md
   - Оптимизация и планирование:
+    - md/1d-dp.md
+    - md/a-star.md
     - md/alphaproof.md
-    - md/astar.md
-    - md/automatic_differentiation.md
     - md/batch_updates.md
     - md/bellman-ford.md
     - md/bfs.md
@@ -221,10 +215,7 @@ nav:
     - md/thompson_sampling.md
     - md/tsp.md
   - Логистика и управление цепочками:
-    - md/1ddp.md
-    - md/alphageometry.md
     - md/arima.md
-    - md/astar.md
     - md/bidirectional_a_star.md
     - md/decision-trees.md
     - md/dfs.md
@@ -245,10 +236,7 @@ nav:
     - md/svm.md
     - md/tsp.md
   - Торговля и коммерция:
-    - md/als.md
-    - md/amm.md
-    - md/apriori_algorithm.md
-    - md/arima.md
+    - md/apriori-algorithm.md
     - md/cnn.md
     - md/collaborative_filtering.md
     - md/deep_q_networks.md
@@ -261,8 +249,6 @@ nav:
     - md/thompson_sampling.md
     - md/uma.md
   - Экономика и финансы:
-    - md/1ddp.md
-    - md/alphageometry.md
     - md/amm.md
     - md/arima.md
     - md/black_litterman.md
@@ -299,7 +285,8 @@ nav:
     - md/merkle_tree.md
     - md/uma.md
   - Фундаментальные структуры и базовые алгоритмы:
-    - md/1ddp.md
+    - md/1d-dp.md
+    - md/alphageometry.md
     - md/bellman-ford.md
     - md/bfs.md
     - md/check_cycle.md
@@ -313,33 +300,3 @@ nav:
   - index.md
   - license.md
   - tags.md
-
-markdown_extensions:
-  - pymdownx.arithmatex:
-      generic: true
-  - pymdownx.highlight:
-      anchor_linenums: true
-      line_spans: __span
-      pygments_lang_class: true
-  - pymdownx.inlinehilite
-  - pymdownx.snippets
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-
-extra_javascript:
-  - assets/katex.js
-  - https://unpkg.com/katex@0/dist/katex.min.js
-  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
-
-extra_css:
-  - https://unpkg.com/katex@0/dist/katex.min.css
-
-plugins:
-  - meta
-  - tags:
-      tags_file: tags.md
-  - search:
-      lang: ru
