@@ -1,0 +1,60 @@
+name: validate-docs
+
+on:
+  pull_request:
+    paths:
+      - docs/md/**
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed docs/md files
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          files=()
+          while IFS= read -r file; do
+            if [[ "$file" == docs/md/*.md && -f "$file" ]]; then
+              files+=("$file")
+            fi
+          done < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA...HEAD" -- docs/md)
+          if ((${#files[@]} == 0)); then
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "No docs/md Markdown files changed"
+            exit 0
+          fi
+          printf '%s\n' "${files[@]}" > changed-files.txt
+          echo "has_files=true" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "${files[@]}"
+
+      - uses: actions/setup-node@v7
+        if: steps.changed.outputs.has_files == 'true'
+        with:
+          node-version: 22
+
+      - name: Install linters
+        if: steps.changed.outputs.has_files == 'true'
+        run: npm install --prefix .github/scripts --no-audit --no-fund
+
+      - name: Lint Markdown
+        if: steps.changed.outputs.has_files == 'true'
+        run: |
+          mapfile -t files < changed-files.txt
+          ./.github/scripts/node_modules/.bin/markdownlint-cli2 "${files[@]}"
+
+      - name: Validate Mermaid diagrams and math formulas
+        if: steps.changed.outputs.has_files == 'true'
+        run: |
+          mapfile -t files < changed-files.txt
+          node .github/scripts/validate-docs.mjs "${files[@]}"
