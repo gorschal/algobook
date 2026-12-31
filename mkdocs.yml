@@ -13,9 +13,9 @@ theme:
     code: Roboto Mono
 
   features:
+    - content.code.annotate
     - content.code.copy
     - content.code.select
-    - content.code.annotate
     - navigation.instant
     - navigation.path
   palette:
@@ -37,265 +37,199 @@ theme:
 nav:
 - Искусственный интеллект и данные:
   - Машинное обучение:
-    - md/alphageometry.md
-    - md/alphaproof.md
-    - md/als.md
-    - md/autoencoders.md
-    - md/automatic-differentiation.md
-    - md/batch_updates.md
-    - md/cnn.md
-    - md/data_transformations.md
+    - md/batch-updates.md
+    - md/bert4rec-and-sasrec.md
+    - md/convolutional-neural-network.md
+    - md/data-transformations.md
     - md/decision-trees.md
-    - md/deep_q_networks.md
+    - md/deep-q-networks.md
     - md/elasticnet.md
-    - md/feature-similarity-metrics.md
     - md/gans.md
-    - md/gbm.md
+    - md/gradient-boosting.md
     - md/knn.md
     - md/lasso-regression.md
     - md/linear-regression.md
     - md/logistic-regression.md
     - md/mamba.md
-    - md/markov_chain.md
+    - md/markov-chain.md
     - md/moe.md
     - md/naive-bayes.md
+    - md/neural-collaborative-filtering.md
     - md/perceptron.md
-    - md/policy_gradient.md
+    - md/policy-gradient.md
     - md/polynomial-regression.md
     - md/random-forest.md
+    - md/random-network-distillation.md
+    - md/recurrent-neural-networks.md
     - md/ridge-regression.md
-    - md/rnd.md
-    - md/rnn.md
-    - md/sac_rnd.md
+    - md/sac-rnd.md
     - md/svm.md
     - md/transformers.md
     - md/vae.md
-    - md/word2vec-doc2vec.md
+    - md/wide-and-deep.md
   - Рекомендательные системы:
-    - md/als.md
-    - md/apriori-algorithm.md
-    - md/collaborative_filtering.md
-    - md/fp_growth.md
+    - md/bert4rec-and-sasrec.md
+    - md/collaborative-filtering.md
+    - md/fp-growth.md
     - md/linucb.md
+    - md/neural-collaborative-filtering.md
     - md/svd.md
-    - md/tf-idf-cosine-similarity.md
-    - md/thompson_sampling.md
-    - md/word2vec-doc2vec.md
+    - md/thompson-sampling.md
+    - md/wide-and-deep.md
   - Обучение с подкреплением:
-    - md/alphaproof.md
-    - md/deep_q_networks.md
+    - md/deep-q-networks.md
     - md/linucb.md
-    - md/policy_gradient.md
-    - md/rnd.md
-    - md/sac_rnd.md
-    - md/thompson_sampling.md
+    - md/policy-gradient.md
+    - md/random-network-distillation.md
+    - md/sac-rnd.md
+    - md/thompson-sampling.md
   - Обработка естественного языка:
-    - md/decision-trees.md
     - md/knn.md
-    - md/logistic-regression.md
     - md/mamba.md
-    - md/markov_chain.md
+    - md/markov-chain.md
     - md/moe.md
     - md/naive-bayes.md
     - md/pagerank.md
     - md/perceptron.md
-    - md/random-forest.md
-    - md/rnn.md
-    - md/state_machine.md
+    - md/recurrent-neural-networks.md
     - md/svm.md
-    - md/tf-idf-cosine-similarity.md
     - md/transformers.md
-    - md/word2vec-doc2vec.md
   - Компьютерное зрение и обработка сигналов:
-    - md/autoencoders.md
-    - md/cnn.md
-    - md/feature-similarity-metrics.md
+    - md/convolutional-neural-network.md
     - md/gans.md
+    - md/perceptron.md
     - md/vae.md
   - Временные ряды и прогнозирование:
-    - md/arima.md
-    - md/markov_chain.md
-    - md/rnn.md
+    - md/bollinger-bands.md
+    - md/macd.md
+    - md/markov-chain.md
+    - md/moving-verages.md
+    - md/recurrent-neural-networks.md
+    - md/relative-strength-index.md
+    - md/stochastic-oscillator.md
   - Аналитика данных и базы данных:
-    - md/apriori-algorithm.md
-    - md/batch_updates.md
-    - md/black_litterman.md
-    - md/check_cycle.md
-    - md/data_transformations.md
-    - md/fp_growth.md
-    - md/gbm.md
-    - md/merkle_patricia_trie.md
-    - md/merkle_tree.md
+    - md/batch-updates.md
+    - md/data-transformations.md
+    - md/fp-growth.md
+    - md/gradient-boosting.md
+    - md/merkle-patricia-trie.md
+    - md/merkle-tree.md
     - md/svd.md
-    - md/tf-idf-cosine-similarity.md
   - Графовые модели и социальные сети:
-    - md/bellman-ford.md
     - md/bfs.md
-    - md/bidirectional_a_star.md
-    - md/check_cycle.md
+    - md/bidirectional-search.md
     - md/dfs.md
-    - md/dijkstra-algorithm.md
-    - md/eulerian_path.md
-    - md/even_tree.md
-    - md/floyd-warshall.md
-    - md/johnson_algorithm.md
+    - md/eulerian-path.md
+    - md/even-tree.md
+    - md/graph-cycle-detection.md
+    - md/johnson-algorithm.md
     - md/pagerank.md
 - Инженерия и физический мир:
   - Робототехника и автономные системы:
-    - md/a-star.md
-    - md/bidirectional_a_star.md
-    - md/hungarian_algorithm.md
-    - md/jump_point_search.md
-    - md/rnd.md
-    - md/sac_rnd.md
-    - md/state_machine.md
+    - md/bidirectional-search.md
+    - md/hungarian-algorithm.md
+    - md/jump-point-search.md
+    - md/random-network-distillation.md
+    - md/sac-rnd.md
+    - md/state-machine.md
   - IoT и сетевые технологии:
-    - md/batch_updates.md
-    - md/bellman-ford.md
-    - md/dijkstra-algorithm.md
-    - md/even_tree.md
-    - md/state_machine.md
+    - md/batch-updates.md
+    - md/even-tree.md
   - ГИС и картография:
-    - md/jump_point_search.md
+    - md/jump-point-search.md
   - Научные вычисления и физическое моделирование:
-    - md/automatic-differentiation.md
-    - md/diophantine_equation.md
     - md/mamba.md
     - md/markowitz.md
-    - md/monte_carlo_simulation.md
+    - md/monte-carlo-simulation.md
     - md/vae.md
   - Биотехнологии и медицинская информатика:
-    - md/cnn.md
     - md/decision-trees.md
     - md/elasticnet.md
     - md/knn.md
     - md/lasso-regression.md
-    - md/linucb.md
     - md/logistic-regression.md
-    - md/multidimensional_dp.md
-    - md/naive-bayes.md
-    - md/perceptron.md
     - md/random-forest.md
     - md/ridge-regression.md
-    - md/svm.md
     - md/transformers.md
     - md/tsp.md
 - Бизнес, продукты и игры:
   - Игровая разработка:
-    - md/a-star.md
     - md/bfs.md
-    - md/bidirectional_a_star.md
-    - md/deep_q_networks.md
-    - md/dijkstra-algorithm.md
-    - md/eulerian_path.md
+    - md/bidirectional-search.md
+    - md/deep-q-networks.md
     - md/gans.md
-    - md/jump_point_search.md
-    - md/monte_carlo_simulation.md
-    - md/sac_rnd.md
-    - md/state_machine.md
+    - md/jump-point-search.md
+    - md/monte-carlo-simulation.md
+    - md/state-machine.md
     - md/vae.md
   - Оптимизация и планирование:
-    - md/1d-dp.md
-    - md/a-star.md
-    - md/alphaproof.md
-    - md/batch_updates.md
-    - md/bellman-ford.md
-    - md/bfs.md
-    - md/black_litterman.md
-    - md/check_cycle.md
+    - md/black-litterman-model.md
     - md/dfs.md
-    - md/diophantine_equation.md
-    - md/even_tree.md
-    - md/floyd-warshall.md
-    - md/hungarian_algorithm.md
-    - md/johnson_algorithm.md
+    - md/even-tree.md
+    - md/graph-cycle-detection.md
+    - md/hungarian-algorithm.md
+    - md/johnson-algorithm.md
     - md/markowitz.md
-    - md/merkle_patricia_trie.md
-    - md/risk_parity.md
-    - md/thompson_sampling.md
+    - md/multidimensional-dp.md
+    - md/risk-parity.md
     - md/tsp.md
   - Логистика и управление цепочками:
-    - md/arima.md
-    - md/bidirectional_a_star.md
-    - md/decision-trees.md
-    - md/dfs.md
-    - md/dijkstra-algorithm.md
-    - md/elasticnet.md
-    - md/eulerian_path.md
-    - md/gbm.md
-    - md/hungarian_algorithm.md
-    - md/johnson_algorithm.md
-    - md/jump_point_search.md
-    - md/knn.md
-    - md/lasso-regression.md
-    - md/multidimensional_dp.md
-    - md/naive-bayes.md
-    - md/perceptron.md
-    - md/random-forest.md
-    - md/ridge-regression.md
-    - md/svm.md
+    - md/eulerian-path.md
+    - md/gradient-boosting.md
+    - md/hungarian-algorithm.md
+    - md/johnson-algorithm.md
+    - md/multidimensional-dp.md
     - md/tsp.md
   - Торговля и коммерция:
-    - md/apriori-algorithm.md
-    - md/cnn.md
-    - md/collaborative_filtering.md
-    - md/deep_q_networks.md
-    - md/fp_growth.md
+    - md/collaborative-filtering.md
+    - md/fp-growth.md
     - md/linucb.md
     - md/pagerank.md
-    - md/policy_gradient.md
-    - md/risk_parity.md
+    - md/policy-gradient.md
     - md/svd.md
-    - md/thompson_sampling.md
+    - md/thompson-sampling.md
     - md/uma.md
   - Экономика и финансы:
-    - md/amm.md
-    - md/arima.md
-    - md/black_litterman.md
-    - md/collaborative_filtering.md
+    - md/black-litterman-model.md
+    - md/bollinger-bands.md
+    - md/collaborative-filtering.md
     - md/decision-trees.md
     - md/elasticnet.md
-    - md/equated_monthly_installments.md
-    - md/gans.md
-    - md/gbm.md
-    - md/knn.md
+    - md/equated-monthly-installments.md
+    - md/gradient-boosting.md
     - md/lasso-regression.md
     - md/linear-regression.md
     - md/logistic-regression.md
-    - md/markov_chain.md
+    - md/macd.md
+    - md/markov-chain.md
     - md/markowitz.md
-    - md/monte_carlo_simulation.md
-    - md/multidimensional_dp.md
-    - md/naive-bayes.md
-    - md/perceptron.md
+    - md/monte-carlo-simulation.md
+    - md/moving-verages.md
     - md/polynomial-regression.md
     - md/random-forest.md
+    - md/relative-strength-index.md
     - md/ridge-regression.md
-    - md/risk_parity.md
-    - md/rnn.md
+    - md/risk-parity.md
+    - md/stochastic-oscillator.md
     - md/svm.md
     - md/uma.md
 - Основы и безопасность:
   - Кибербезопасность и криптография:
-    - md/merkle_patricia_trie.md
-    - md/merkle_tree.md
+    - md/diophantine-equation.md
+    - md/merkle-patricia-trie.md
+    - md/merkle-tree.md
   - Блокчейн и децентрализованные системы:
-    - md/amm.md
-    - md/merkle_patricia_trie.md
-    - md/merkle_tree.md
+    - md/merkle-patricia-trie.md
+    - md/merkle-tree.md
     - md/uma.md
   - Фундаментальные структуры и базовые алгоритмы:
-    - md/1d-dp.md
-    - md/alphageometry.md
-    - md/bellman-ford.md
     - md/bfs.md
-    - md/check_cycle.md
     - md/dfs.md
-    - md/eulerian_path.md
-    - md/feature-similarity-metrics.md
-    - md/floyd-warshall.md
-    - md/multidimensional_dp.md
-    - md/state_machine.md
+    - md/diophantine-equation.md
+    - md/eulerian-path.md
+    - md/graph-cycle-detection.md
+    - md/multidimensional-dp.md
+    - md/state-machine.md
 - Другое:
   - index.md
   - license.md

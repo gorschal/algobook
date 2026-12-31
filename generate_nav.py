@@ -52,7 +52,8 @@ def extract_tags_from_md(filepath):
 
 def generate_nav_by_tags(docs_dir="docs"):
     """Build grouped navigation for mkdocs.yml from article tags."""
-    md_files = glob(os.path.join(docs_dir, "**/*.md"), recursive=True)
+    md_files = glob(os.path.join(docs_dir, "md", "*.md"))
+    md_files += glob(os.path.join(docs_dir, "*.md"))
     tags_map = {}
     untagged_files = []
 
