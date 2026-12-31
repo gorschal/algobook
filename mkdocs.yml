@@ -37,21 +37,33 @@ theme:
 nav:
 - Искусственный интеллект и данные:
   - Машинное обучение:
+    - md/alphageometry.md
+    - md/alphaproof.md
+    - md/als.md
+    - md/autoencoders.md
+    - md/automatic-differentiation.md
+    - md/bagging.md
     - md/batch-updates.md
     - md/bert4rec-and-sasrec.md
+    - md/boosting.md
     - md/convolutional-neural-network.md
     - md/data-transformations.md
     - md/decision-trees.md
     - md/deep-q-networks.md
     - md/elasticnet.md
+    - md/factorization-machines.md
+    - md/feature-combination.md
+    - md/feature-similarity-metrics.md
     - md/gans.md
     - md/gradient-boosting.md
+    - md/gru4rec.md
     - md/knn.md
     - md/lasso-regression.md
     - md/linear-regression.md
     - md/logistic-regression.md
     - md/mamba.md
     - md/markov-chain.md
+    - md/matrix-factorization.md
     - md/moe.md
     - md/naive-bayes.md
     - md/neural-collaborative-filtering.md
@@ -63,20 +75,34 @@ nav:
     - md/recurrent-neural-networks.md
     - md/ridge-regression.md
     - md/sac-rnd.md
+    - md/stacking.md
+    - md/stamp.md
     - md/svm.md
     - md/transformers.md
     - md/vae.md
     - md/wide-and-deep.md
+    - md/word2vec-doc2vec.md
   - Рекомендательные системы:
+    - md/als.md
+    - md/apriori-algorithm.md
     - md/bert4rec-and-sasrec.md
     - md/collaborative-filtering.md
+    - md/factorization-machines.md
+    - md/feature-combination.md
     - md/fp-growth.md
+    - md/gru4rec.md
     - md/linucb.md
+    - md/matrix-factorization.md
     - md/neural-collaborative-filtering.md
+    - md/stamp.md
     - md/svd.md
+    - md/tf-idf-cosine-similarity.md
     - md/thompson-sampling.md
+    - md/weighted-hybrid.md
     - md/wide-and-deep.md
+    - md/word2vec-doc2vec.md
   - Обучение с подкреплением:
+    - md/alphaproof.md
     - md/deep-q-networks.md
     - md/linucb.md
     - md/policy-gradient.md
@@ -93,13 +119,18 @@ nav:
     - md/perceptron.md
     - md/recurrent-neural-networks.md
     - md/svm.md
+    - md/tf-idf-cosine-similarity.md
     - md/transformers.md
+    - md/word2vec-doc2vec.md
   - Компьютерное зрение и обработка сигналов:
+    - md/autoencoders.md
     - md/convolutional-neural-network.md
+    - md/feature-similarity-metrics.md
     - md/gans.md
     - md/perceptron.md
     - md/vae.md
   - Временные ряды и прогнозирование:
+    - md/arima.md
     - md/bollinger-bands.md
     - md/macd.md
     - md/markov-chain.md
@@ -108,6 +139,7 @@ nav:
     - md/relative-strength-index.md
     - md/stochastic-oscillator.md
   - Аналитика данных и базы данных:
+    - md/apriori-algorithm.md
     - md/batch-updates.md
     - md/data-transformations.md
     - md/fp-growth.md
@@ -115,17 +147,22 @@ nav:
     - md/merkle-patricia-trie.md
     - md/merkle-tree.md
     - md/svd.md
+    - md/tf-idf-cosine-similarity.md
   - Графовые модели и социальные сети:
+    - md/bellman-ford.md
     - md/bfs.md
     - md/bidirectional-search.md
     - md/dfs.md
+    - md/dijkstra-algorithm.md
     - md/eulerian-path.md
     - md/even-tree.md
+    - md/floyd-warshall.md
     - md/graph-cycle-detection.md
     - md/johnson-algorithm.md
     - md/pagerank.md
 - Инженерия и физический мир:
   - Робототехника и автономные системы:
+    - md/a-star.md
     - md/bidirectional-search.md
     - md/hungarian-algorithm.md
     - md/jump-point-search.md
@@ -134,10 +171,14 @@ nav:
     - md/state-machine.md
   - IoT и сетевые технологии:
     - md/batch-updates.md
+    - md/bellman-ford.md
+    - md/dijkstra-algorithm.md
     - md/even-tree.md
   - ГИС и картография:
     - md/jump-point-search.md
   - Научные вычисления и физическое моделирование:
+    - md/automatic-differentiation.md
+    - md/finite-difference-method.md
     - md/mamba.md
     - md/markowitz.md
     - md/monte-carlo-simulation.md
@@ -154,18 +195,25 @@ nav:
     - md/tsp.md
 - Бизнес, продукты и игры:
   - Игровая разработка:
+    - md/a-star.md
     - md/bfs.md
     - md/bidirectional-search.md
     - md/deep-q-networks.md
+    - md/dijkstra-algorithm.md
     - md/gans.md
     - md/jump-point-search.md
     - md/monte-carlo-simulation.md
     - md/state-machine.md
     - md/vae.md
   - Оптимизация и планирование:
+    - md/1d-dp.md
+    - md/a-star.md
+    - md/alphaproof.md
+    - md/bellman-ford.md
     - md/black-litterman-model.md
     - md/dfs.md
     - md/even-tree.md
+    - md/floyd-warshall.md
     - md/graph-cycle-detection.md
     - md/hungarian-algorithm.md
     - md/johnson-algorithm.md
@@ -174,6 +222,8 @@ nav:
     - md/risk-parity.md
     - md/tsp.md
   - Логистика и управление цепочками:
+    - md/arima.md
+    - md/dijkstra-algorithm.md
     - md/eulerian-path.md
     - md/gradient-boosting.md
     - md/hungarian-algorithm.md
@@ -181,6 +231,7 @@ nav:
     - md/multidimensional-dp.md
     - md/tsp.md
   - Торговля и коммерция:
+    - md/apriori-algorithm.md
     - md/collaborative-filtering.md
     - md/fp-growth.md
     - md/linucb.md
@@ -190,12 +241,17 @@ nav:
     - md/thompson-sampling.md
     - md/uma.md
   - Экономика и финансы:
+    - md/amm.md
+    - md/arima.md
+    - md/binomial-options-pricing-model.md
     - md/black-litterman-model.md
+    - md/black-scholes-merton-model.md
     - md/bollinger-bands.md
     - md/collaborative-filtering.md
     - md/decision-trees.md
     - md/elasticnet.md
     - md/equated-monthly-installments.md
+    - md/finite-difference-method.md
     - md/gradient-boosting.md
     - md/lasso-regression.md
     - md/linear-regression.md
@@ -219,14 +275,20 @@ nav:
     - md/merkle-patricia-trie.md
     - md/merkle-tree.md
   - Блокчейн и децентрализованные системы:
+    - md/amm.md
     - md/merkle-patricia-trie.md
     - md/merkle-tree.md
     - md/uma.md
   - Фундаментальные структуры и базовые алгоритмы:
+    - md/1d-dp.md
+    - md/alphageometry.md
+    - md/bellman-ford.md
     - md/bfs.md
     - md/dfs.md
     - md/diophantine-equation.md
     - md/eulerian-path.md
+    - md/feature-similarity-metrics.md
+    - md/floyd-warshall.md
     - md/graph-cycle-detection.md
     - md/multidimensional-dp.md
     - md/state-machine.md
@@ -234,3 +296,33 @@ nav:
   - index.md
   - license.md
   - tags.md
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - assets/katex.js
+  - https://unpkg.com/katex@0/dist/katex.min.js
+  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
+
+extra_css:
+  - https://unpkg.com/katex@0/dist/katex.min.css
+
+plugins:
+  - meta
+  - tags:
+      tags_file: tags.md
+  - search:
+      lang: ru
